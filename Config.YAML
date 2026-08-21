@@ -1,0 +1,109 @@
+# LASG MDA Automation Configuration
+# This file is referenced by the automation framework
+# Update selectors here when the SuperAdmin form structure changes
+
+# Browser settings
+browser:
+  headless: true
+  timeout_milliseconds: 30000
+  viewport_width: 1280
+  viewport_height: 720
+  locale: "en-US"
+  timezone: "Africa/Lagos"
+
+# Form element selectors
+# Update these when the SuperAdmin form HTML changes
+# All selectors use CSS or XPath syntax
+form_selectors:
+  # MDA creation form page
+  mda_creation_url: "/admin/mdas/create"
+  form_container: "#mda-creation-form"
+  
+  # Form fields
+  mda_name_input: "#mda-name-input"
+  mda_acronym_input: "#mda-acronym-input"
+  mda_email_input: "#mda-email-input"
+  
+  # Optional fields
+  mda_website_input: "#mda-website-input"
+  mda_category_select: "#mda-category-select"
+  
+  # Form actions
+  submit_button: "button[type='submit']"
+  cancel_button: "button[type='button'][data-dismiss='modal']"
+  
+  # Success/Error messages
+  success_message: ".alert-success"
+  error_message: ".alert-danger"
+  form_error: ".invalid-feedback"
+
+# Retry strategy
+retry:
+  max_attempts: 3
+  network_retry_base_seconds: 2
+  network_retry_max_seconds: 60
+  element_retry_base_seconds: 1
+  element_retry_max_seconds: 30
+
+# Automation behavior
+automation:
+  # Delay between MDA submissions (seconds)
+  inter_mda_delay: 1
+  
+  # Timeout for page navigation (milliseconds)
+  navigation_timeout: 30000
+  
+  # Timeout for success/error message detection (milliseconds)
+  verification_timeout: 10000
+  
+  # Parallel workers (Phase 5+: set > 1 for concurrent processing)
+  parallel_workers: 1
+
+# Checkpoint/state tracking
+checkpoint:
+  enabled: true
+  db_path: "./data/checkpoints.db"
+  
+  # Enable resumable runs: if automation crashes, next run resumes from where it left off
+  resumable: true
+
+# Data normalization
+data:
+  # Allow duplicates by email (keep first, discard rest)
+  deduplicate_by_email: true
+  
+  # Normalize name to title case
+  normalize_names: true
+  
+  # Validate data before automation
+  strict_validation: true
+  
+  # Required fields for each MDA record
+  required_fields:
+    - name
+    - acronym
+    - email
+
+# Reporting
+reporting:
+  enabled: true
+  output_dir: "./reports"
+  
+  # Generate both HTML and JSON reports
+  formats:
+    - html
+    - json
+  
+  # Include failed MDAs in report
+  include_failures: true
+  
+  # Include execution timestamps and duration
+  include_timing: true
+
+# Logging
+logging:
+  level: "INFO"
+  console_format: "colored"
+  file_path: "./logs/mda_automation.log"
+  rotation: "500 MB"
+  retention: "7 days"

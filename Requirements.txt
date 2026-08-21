@@ -1,0 +1,32 @@
+# Core automation framework
+playwright>=1.40.0
+pydantic>=2.0.0
+pandas>=2.0.0
+openpyxl>=3.1.0
+
+# CLI and user interaction
+typer[all]>=0.9.0
+rich>=13.0.0
+
+# Task scheduling and retry logic
+tenacity>=8.2.0
+
+# Configuration management
+PyYAML>=6.0
+
+# Structured logging
+loguru>=0.7.0
+
+# Environment variables
+python-dotenv>=1.0.0
+
+# Data validation
+email-validator>=2.0.0
+
+# Testing (optional, for Phase 7)
+pytest>=7.0.0
+pytest-asyncio>=0.21.0
+pytest-playwright>=0.4.0
+
+# Utilities
+python-multipart>=0.0.6
